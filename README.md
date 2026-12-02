@@ -60,7 +60,7 @@ an app for collecting traffic signs and export to GIS
 
 
 <br><br><br>
-## Anleitung Import in QGIS
+## Anleitung CSV-Import in QGIS
 ### 1. CSV-Datei als Punktlayer importieren
 1. Öffne in QGIS Layer → Layer hinzufügen → Getrennte Textdatei als Layer hinzufügen… (Strg + Umschalt + T).
 2. Wähle deine neue verkehrszeichen_....csv aus (Codierung: UTF-8, Trennzeichen: Semikolon oder Komma wie in StVO-Scout eingestellt).
@@ -88,8 +88,35 @@ Wenn du zusätzlich beim Überfahren mit der Maus (Kartenhinweise aktivieren in 
   [% "Bezeichnung" %]
 </div>
 ```
-<br>
+<br><br><br>
 
+## Anleitung SHP-Import in QGIS
+### 1: Shapefile in QGIS laden
+1. Entpacke die heruntergeladene .zip-Datei vollständig in einen lokalen Ordner (wichtig: .shp, .shx, .dbf, .prj, .cpg und .qml müssen im selben Ordner liegen).
+2. Ziehe die .shp-Datei per Drag & Drop aus dem Explorer in das QGIS-Kartenfenster (oder über Layer → Layer hinzufügen → Vektorlayer hinzufügen…).
+3. Prüfe kurz in der Attributtabelle (F6), wie die Spalte für die Blickrichtung im Shapefile heißt (wegen der 10-Zeichen-Begrenzung von DBF-Dateien heißt sie dort in der Regel Blick_Grad oder BlickGrad).
+
+### 2: Verkehrszeichen-Symbol nach Blick_Grad drehen
+1. Öffne per Doppelklick auf den Layer die Layereigenschaften und wechsle links in den Reiter Symbologie.
+2. Wähle oben im Symbolbaum deinen Symbollayer aus (z. B. Rasterbild-Markierung oder SVG-Markierung mit dem StVO-Verkehrszeichen).
+    Tipp: Wenn du zusätzlich die Blickrichtung als kleinen Pfeil unter dem Schild sehen möchtest, klicke auf das grüne + (Symbollayer hinzufügen), wähle Einfache Markierung mit einer Pfeil-/Dreieck-Form und schiebe diesen Layer unter das Schild.
+3. Scrolle in den Einstellungen des Symbollayers zum Feld Drehung (0,0 °).
+4. Klicke ganz rechts neben Drehung auf das Symbol für die Datendefinierte Übersteuerung (⍈ / Viereck mit Pfeil) und wähle Feldtyp: int/double → Blick_Grad (bzw. BlickGrad).
+    Kontrolle: Das Icon leuchtet nun gelb/orange.
+
+### 3: Drehwinkel-Logik prüfen (Kompasskurs vs. Schild-Vorderseite)
+1. Je nachdem, wie du die Ausrichtung auf der Karte darstellen möchtest, gibt es in QGIS eine hilfreiche Feinjustierung:
+    Direkt ("Blick_Grad"): Das Symbol dreht sich im Uhrzeigersinn exakt in die Richtung, in die deine Smartphone-Kamera beim Fotografieren geschaut hat (0° = Norden/oben, 90° = Osten/rechts, 180° = Süden/unten, 270° = Westen/links).
+
+2. Um 180° gedreht (("Blick_Grad" + 180) % 360): Wenn du darstellen möchtest, in welche Fahrtrichtung das Verkehrszeichen wirkt (da das Schild dir beim Fotografieren ja entgegenblickt), klicke bei Drehung → Datendefinierte Übersteuerung → Bearbeiten… und trage diesen Ausdruck ein:
+```html
+("Blick_Grad" + 180) % 360    
+```
+3. Rotationsbezug fixieren: Stelle unter Layereigenschaften → Symbologie → Erweitert (unten rechts) → Symbolrotation sicher, dass die Drehung auf Karte (nicht Anzeige) bezogen ist, falls du die Karte selbst drehst.
+
+### 4: Übernehmen & speichern
+1. Klicke auf OK. Alle Verkehrszeichen auf der Karte sind nun exakt entsprechend der gemessenen Blickrichtung ausgerichtet.
+2. Optional kannst du die Ausrichtung als eigenen Layerstil sichern (Stil → Stil speichern…), um sie jederzeit wiederzuverwenden.
 
 <br><br><br>
 ## Hinweise
