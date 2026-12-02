@@ -2,7 +2,7 @@
 an app for collecting traffic signs and export to GIS
 
 <br><br>
-*erstellt mit Gemini Neon*
+*erstellt mit Gemini Neon und Claude Opus 5.5*
 <br><br><br>
 
 ## Umfang
